@@ -469,10 +469,96 @@ if st.session_state.page == "Dashboard":
         </div>
         """, unsafe_allow_html=True)
 
+   
     st.write("")
     st.divider()
 
+    # ==========================================
+    # MATHEMATICAL EQUATIONS
+    # ==========================================
+
+    st.markdown(
+        '<div class="section-title">Mathematical Equations</div>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown("""
+    <div class="info-card">
+        <h3>01. Dot Product (Scalar Product)</h3>
+        <p>Calculates the sum of products of corresponding vector components.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.latex(r"A \cdot B = \sum_{i=1}^{n} A_i B_i")
+
+    st.markdown("""
+    <div class="info-card">
+        <h3>02. Magnitude (Vector Length)</h3>
+        <p>Calculates the length or magnitude of a vector.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.latex(r"\|A\| = \sqrt{\sum_{i=1}^{n} A_i^2}")
+
+    st.markdown("""
+    <div class="info-card">
+        <h3>03. Euclidean Distance (L2 Distance)</h3>
+        <p>Measures the straight-line distance between two vectors.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.latex(r"d_E(A,B) = \sqrt{\sum_{i=1}^{n}(A_i-B_i)^2}")
+
+    st.markdown("""
+    <div class="info-card">
+        <h3>04. Manhattan Distance (L1 Distance)</h3>
+        <p>Calculates the sum of absolute differences between vector components.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.latex(r"d_M(A,B) = \sum_{i=1}^{n}|A_i-B_i|")
+
+    st.markdown("""
+    <div class="info-card">
+        <h3>05. Cosine Similarity</h3>
+        <p>Measures the directional similarity between two vectors.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.latex(
+        r"\operatorname{Cos}(A,B) = "
+        r"\frac{A \cdot B}{\|A\|\|B\|}"
+    )
+
+    st.write("")
+    st.divider()
+
+    # ==========================================
+    # APPLICATION WORKFLOW
+    # ==========================================
+
     st.markdown("### Application Workflow")
+
+    st.markdown("""
+    <div style="
+        background:#222533;
+        border:1px solid #393D50;
+        border-radius:12px;
+        padding:20px;
+        text-align:center;
+        color:#C3B4F0;
+        font-size:15px;
+        font-weight:700;">
+        DASHBOARD
+        <span style="color:#D69A80;"> → </span>
+        VECTOR INPUT
+        <span style="color:#D69A80;"> → </span>
+        CALCULATION
+        <span style="color:#D69A80;"> → </span>
+        RESULTS
+    </div>
+    """, unsafe_allow_html=True)
+
 
     st.markdown("""
     <div style="
