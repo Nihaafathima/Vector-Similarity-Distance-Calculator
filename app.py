@@ -40,8 +40,6 @@ if "results" not in st.session_state:
 st.markdown("""
 <style>
 
-/* MAIN BACKGROUND */
-
 .stApp {
     background-color: #171923;
     color: #E5E7EB;
@@ -147,15 +145,16 @@ st.markdown("""
     line-height: 1.8;
 }
 
-/* OPERATION CARDS */
+/* EQUATION CARDS */
 
 .info-card {
     background: #222533;
     border: 1px solid #393D50;
     border-radius: 13px;
-    padding: 21px;
-    min-height: 155px;
+    padding: 20px;
+    min-height: 125px;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    margin-bottom: 10px;
 }
 
 .info-card h3 {
@@ -169,6 +168,7 @@ st.markdown("""
     color: #B8BAC7;
     font-size: 14px;
     line-height: 1.6;
+    margin-bottom: 0;
 }
 
 /* METRIC CARDS */
@@ -194,6 +194,13 @@ st.markdown("""
     font-weight: 750;
     margin-top: 10px;
     word-break: break-word;
+}
+
+/* LATEX FORMULA */
+
+[data-testid="stLatex"] {
+    color: #E5E7EB;
+    padding: 5px 0 15px 0;
 }
 
 /* BUTTONS */
@@ -388,91 +395,6 @@ if st.session_state.page == "Dashboard":
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown(
-        '<div class="section-title">Mathematical Operations</div>',
-        unsafe_allow_html=True
-    )
-
-    # FIRST ROW
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        st.markdown("""
-        <div class="info-card">
-            <h3>01. Dot Product</h3>
-            <p>
-                Calculates the sum of products of
-                corresponding vector components.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with col2:
-        st.markdown("""
-        <div class="info-card">
-            <h3>02. Euclidean Distance</h3>
-            <p>
-                Measures the straight-line distance
-                between two vectors.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with col3:
-        st.markdown("""
-        <div class="info-card">
-            <h3>03. Manhattan Distance</h3>
-            <p>
-                Calculates the sum of absolute differences
-                between vector components.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    st.write("")
-
-    # SECOND ROW
-
-    col4, col5, col6 = st.columns(3)
-
-    with col4:
-        st.markdown("""
-        <div class="info-card">
-            <h3>04. Cosine Similarity</h3>
-            <p>
-                Measures the directional similarity
-                between two vectors.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with col5:
-        st.markdown("""
-        <div class="info-card">
-            <h3>05. Vector Magnitude</h3>
-            <p>
-                Calculates the length or magnitude
-                of each vector.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with col6:
-        st.markdown("""
-        <div class="info-card">
-            <h3>06. Vector Visualization</h3>
-            <p>
-                Graphically represents two-dimensional
-                vectors for comparison.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
-   
-    st.write("")
-    st.divider()
-
     # ==========================================
     # MATHEMATICAL EQUATIONS
     # ==========================================
@@ -482,46 +404,91 @@ if st.session_state.page == "Dashboard":
         unsafe_allow_html=True
     )
 
-    st.markdown("""
-    <div class="info-card">
-        <h3>01. Dot Product (Scalar Product)</h3>
-        <p>Calculates the sum of products of corresponding vector components.</p>
-    </div>
-    """, unsafe_allow_html=True)
+    # ROW 1
 
-    st.latex(r"A \cdot B = \sum_{i=1}^{n} A_i B_i")
+    col1, col2 = st.columns(2)
 
-    st.markdown("""
-    <div class="info-card">
-        <h3>02. Magnitude (Vector Length)</h3>
-        <p>Calculates the length or magnitude of a vector.</p>
-    </div>
-    """, unsafe_allow_html=True)
+    with col1:
 
-    st.latex(r"\|A\| = \sqrt{\sum_{i=1}^{n} A_i^2}")
+        st.markdown("""
+        <div class="info-card">
+            <h3>01. Dot Product (Scalar Product)</h3>
+            <p>
+                Calculates the sum of products of corresponding
+                components of two vectors.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
 
-    st.markdown("""
-    <div class="info-card">
-        <h3>03. Euclidean Distance (L2 Distance)</h3>
-        <p>Measures the straight-line distance between two vectors.</p>
-    </div>
-    """, unsafe_allow_html=True)
+        st.latex(
+            r"A \cdot B = \sum_{i=1}^{n} A_i B_i"
+        )
 
-    st.latex(r"d_E(A,B) = \sqrt{\sum_{i=1}^{n}(A_i-B_i)^2}")
+    with col2:
 
-    st.markdown("""
-    <div class="info-card">
-        <h3>04. Manhattan Distance (L1 Distance)</h3>
-        <p>Calculates the sum of absolute differences between vector components.</p>
-    </div>
-    """, unsafe_allow_html=True)
+        st.markdown("""
+        <div class="info-card">
+            <h3>02. Magnitude (Vector Length)</h3>
+            <p>
+                Calculates the length or size of a vector
+                from its components.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
 
-    st.latex(r"d_M(A,B) = \sum_{i=1}^{n}|A_i-B_i|")
+        st.latex(
+            r"\|A\| = \sqrt{\sum_{i=1}^{n} A_i^2}"
+        )
+
+    st.write("")
+
+    # ROW 2
+
+    col3, col4 = st.columns(2)
+
+    with col3:
+
+        st.markdown("""
+        <div class="info-card">
+            <h3>03. Euclidean Distance (L2 Distance)</h3>
+            <p>
+                Measures the shortest straight-line distance
+                between two vectors.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.latex(
+            r"d_E(A,B) = \sqrt{\sum_{i=1}^{n}(A_i-B_i)^2}"
+        )
+
+    with col4:
+
+        st.markdown("""
+        <div class="info-card">
+            <h3>04. Manhattan Distance (L1 Distance)</h3>
+            <p>
+                Calculates the total absolute difference
+                between corresponding vector components.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.latex(
+            r"d_M(A,B) = \sum_{i=1}^{n}|A_i-B_i|"
+        )
+
+    st.write("")
+
+    # ROW 3
 
     st.markdown("""
     <div class="info-card">
         <h3>05. Cosine Similarity</h3>
-        <p>Measures the directional similarity between two vectors.</p>
+        <p>
+            Measures how similar two vectors are based on
+            the angle between their directions.
+        </p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -538,27 +505,6 @@ if st.session_state.page == "Dashboard":
     # ==========================================
 
     st.markdown("### Application Workflow")
-
-    st.markdown("""
-    <div style="
-        background:#222533;
-        border:1px solid #393D50;
-        border-radius:12px;
-        padding:20px;
-        text-align:center;
-        color:#C3B4F0;
-        font-size:15px;
-        font-weight:700;">
-        DASHBOARD
-        <span style="color:#D69A80;"> → </span>
-        VECTOR INPUT
-        <span style="color:#D69A80;"> → </span>
-        CALCULATION
-        <span style="color:#D69A80;"> → </span>
-        RESULTS
-    </div>
-    """, unsafe_allow_html=True)
-
 
     st.markdown("""
     <div style="
@@ -879,21 +825,17 @@ elif st.session_state.page == "Calculation Results":
         st.divider()
 
         # ----------------------------------
-        # SMALL VECTOR VISUALIZATION
+        # VECTOR VISUALIZATION
         # ----------------------------------
 
         st.markdown("### Vector Visualization")
 
         if len(a) == 2:
 
-            # Reduced graph size: 3 x 2.4 inches
-
             fig, ax = plt.subplots(figsize=(3, 2.4), dpi=100)
 
             fig.patch.set_facecolor("#222533")
             ax.set_facecolor("#222533")
-
-            # VECTOR A - PURPLE
 
             ax.quiver(
                 0, 0, a[0], a[1],
@@ -904,8 +846,6 @@ elif st.session_state.page == "Calculation Results":
                 width=0.014,
                 label="Vector A"
             )
-
-            # VECTOR B - SOFT ORANGE
 
             ax.quiver(
                 0, 0, b[0], b[1],
@@ -990,8 +930,6 @@ elif st.session_state.page == "Calculation Results":
             )
 
             plt.tight_layout(pad=1.0)
-
-            # CENTER THE SMALL GRAPH
 
             left, center, right = st.columns([1.5, 1, 1.5])
 
